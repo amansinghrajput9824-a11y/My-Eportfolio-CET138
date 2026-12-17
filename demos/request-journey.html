@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request journey: browser, server, database</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1.25rem; background: #f5f0e6; color: #1f1c18; }
+    h1 { font-size: 1.3rem; margin: 0 0 0.25rem; }
+    .intro { margin: 0 0 1rem; color: #5a5348; font-size: 0.95rem; }
+
+    .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+    .lane { border: 2px solid #d8cfbd; border-radius: 10px; padding: 0.7rem 0.9rem; background: #fff; transition: 0.2s; min-height: 92px; }
+    .lane h2 { font-size: 0.95rem; margin: 0 0 0.2rem; }
+    .lane p { margin: 0; font-size: 0.82rem; color: #5a5348; }
+    .lane.active { border-color: #c4422b; background: #fff4ef; transform: translateY(-3px); }
+    .lane.active h2 { color: #c4422b; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .controls input { flex: 1 1 220px; padding: 0.5rem 0.6rem; font: inherit; border: 1px solid #aaa; border-radius: 6px; }
+    button { font: inherit; padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid #1f1c18; background: #fff; cursor: pointer; }
+    button.go { background: #1f1c18; color: #fff; }
+    button:disabled { opacity: 0.45; cursor: wait; }
+
+    .cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; }
+    .panel { background: #fff; border: 1px solid #d8cfbd; border-radius: 10px; padding: 0.8rem 1rem; }
+    .panel h2 { font-size: 0.95rem; margin: 0 0 0.5rem; }
+    #log { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; max-height: 260px; overflow-y: auto; }
+    #log li { padding: 0.25rem 0; border-bottom: 1px dashed #e0d8c6; }
+    #log b { display: inline-block; min-width: 4.8rem; }
+    #log .server b { color: #2f62a3; } #log .db b { color: #41804f; } #log .browser b { color: #c4422b; }
+    #log .bad { color: #b00020; }
+    #notes { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; }
+    .status { font-size: 0.85rem; margin-top: 0.6rem; color: #5a5348; }
+    @media (max-width: 640px) { .lanes, .cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Follow one request all the way through</h1>
+  <p class="intro">The "server" and "database" here are pretend (they're just JavaScript on this page), but the steps are the same ones a real app goes through. Try saving an empty note to see the server say no.</p>
+
+  <div class="lanes">
+    <div class="lane" id="lane-browser"><h2>Browser (front end)</h2><p>HTML + CSS + JavaScript running on the user's device.</p></div>
+    <div class="lane" id="lane-server"><h2>Server (back end)</h2><p>Receives the request, checks it, decides what to do.</p></div>
+    <div class="lane" id="lane-db"><h2>Database</h2><p>Stores the notes so they survive a page refresh.</p></div>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="noteText" placeholder="Write a note, e.g. revise Bootstrap grid" aria-label="Note text">
+    <button class="go" id="saveBtn">Save note (POST)</button>
+    <button id="loadBtn">Load notes (GET)</button>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h2>What's happening</h2>
+      <ul id="log"></ul>
+    </div>
+    <div class="panel">
+      <h2>What the user sees</h2>
+      <ul id="notes"></ul>
+      <p class="status" id="status">No request sent yet.</p>
+    </div>
+  </div>
+
+  <script>
+    // ---- the pretend back end ----
+    const database = [{ id: 1, text: "Read the Bootstrap docs" }];
+    let nextId = 2;
+
+    const lanes = {
+      browser: document.getElementById("lane-browser"),
+      server: document.getElementById("lane-server"),
+      db: document.getElementById("lane-db")
+    };
+    const logList = document.getElementById("log");
+    const notesList = document.getElementById("notes");
+    const statusLine = document.getElementById("status");
+    const saveBtn = document.getElementById("saveBtn");
+    const loadBtn = document.getElementById("loadBtn");
+    const noteText = document.getElementById("noteText");
+
+    function wait(ms) {
+      return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    }
+
+    function say(who, message, isBad) {
+      const li = document.createElement("li");
+      li.className = who + (isBad ? " bad" : "");
+      li.innerHTML = "<b>" + who + "</b> " + message;
+      logList.appendChild(li);
+      logList.scrollTop = logList.scrollHeight;
+    }
+
+    async function light(who) {
+      Object.keys(lanes).forEach(function (k) { lanes[k].classList.remove("active"); });
+      lanes[who].classList.add("active");
+      await wait(750);
+    }
+
+    // The server only ever sees a method, a path and (maybe) a body - like real HTTP.
+    async function server(method, path, body) {
+      await light("server");
+      say("server", "received " + method + " " + path);
+
+      if (method === "POST" && path === "/api/notes") {
+        if (!body.text || body.text.trim() === "") {
+          say("server", "validation failed: note is empty, sending back 400 (never touched the database)", true);
+          return { status: 400, data: { error: "Note text is required" } };
+        }
+        say("server", "validation passed");
+        await light("db");
+        const row = { id: nextId++, text: body.text.trim() };
+        database.push(row);
+        say("db", "INSERT row " + row.id + " into notes table");
+        await light("server");
+        say("server", "database said OK, replying 201 Created");
+        return { status: 201, data: row };
+      }
+
+      if (method === "GET" && path === "/api/notes") {
+        await light("db");
+        say("db", "SELECT * FROM notes (" + database.length + " rows)");
+        await light("server");
+        say("server", "packing rows into JSON, replying 200 OK");
+        return { status: 200, data: database.slice() };
+      }
+
+      return { status: 404, data: { error: "Not found" } };
+    }
+
+    // ---- the front end ----
+    async function sendRequest(method, path, body) {
+      saveBtn.disabled = loadBtn.disabled = true;
+      logList.innerHTML = "";
+
+      await light("browser");
+      say("browser", "JavaScript builds the request: " + method + " " + path +
+          (body ? " with JSON body " + JSON.stringify(body) : ""));
+
+      const reply = await server(method, path, body);
+
+      await light("browser");
+      say("browser", "got status " + reply.status + ", updating the page", reply.status >= 400);
+      statusLine.textContent = "Last response: " + reply.status + (reply.status >= 400 ? " (error)" : " (ok)");
+      lanes.browser.classList.remove("active");
+      saveBtn.disabled = loadBtn.disabled = false;
+      return reply;
+    }
+
+    function showNotes(rows) {
+      notesList.innerHTML = "";
+      rows.forEach(function (row) {
+        const li = document.createElement("li");
+        li.textContent = row.text;       // textContent, not innerHTML, so typed HTML can't sneak in
+        notesList.appendChild(li);
+      });
+    }
+
+    saveBtn.addEventListener("click", async function () {
+      const reply = await sendRequest("POST", "/api/notes", { text: noteText.value });
+      if (reply.status === 201) {
+        noteText.value = "";
+        const all = await sendRequest("GET", "/api/notes");
+        showNotes(all.data);
+      }
+    });
+
+    loadBtn.addEventListener("click", async function () {
+      const reply = await sendRequest("GET", "/api/notes");
+      showNotes(reply.data);
+    });
+
+    noteText.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") saveBtn.click();
+    });
+  </script>
+</body>
+</html>

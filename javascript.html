@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript | Aman Singh</title>
+  <meta name="description" content="JavaScript understanding shown through a calculator, coin flip, form validation and a canvas game.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <a class="brand" href="index.html">Aman Singh</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Portfolio sections">
+        <a class="f1" href="full-stack.html">Full stack</a>
+        <a class="f2" href="html.html">HTML</a>
+        <a class="f3" href="css.html">CSS</a>
+        <a class="f4" href="bootstrap.html">Bootstrap</a>
+        <a class="f5" href="javascript.html" aria-current="page">JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-head p5">
+    <div class="wrap">
+      <h1>JavaScript</h1>
+      <p class="lead">Find an element, listen for an event, change something. Four examples that use that idea in bigger and bigger ways.</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+
+      <div class="prose">
+        <h2>What I've learned</h2>
+        <p>JavaScript is what lets a page respond. The pattern I keep using is: <strong>find an element, listen for an event, change something</strong>. Underneath that sit the ordinary programming basics (variables, functions, <code>if</code> statements, loops and arrays), which I'm also practising in C# in another module, so seeing the same ideas in two languages has helped both.</p>
+        <ul class="tidy">
+          <li><strong>DOM</strong>: <code>getElementById</code>, <code>querySelector</code>, <code>textContent</code>, <code>classList</code>.</li>
+          <li><strong>Events</strong>: <code>click</code>, <code>submit</code>, and the pointer events used by Pen Fight.</li>
+          <li><strong>Timing</strong>: <code>setTimeout</code> and <code>requestAnimationFrame</code>.</li>
+          <li><strong>Maths and randomness</strong>: <code>Math.random()</code>, <code>Math.min/max</code>, <code>Math.exp</code>, trigonometry.</li>
+        </ul>
+        <p>I've written four examples that each lean on a different part of this, getting more involved as they go.</p>
+      </div>
+
+      <h2>Example 1: Calculator</h2>
+
+      <div class="demo">
+        <div class="demo-top">
+          <div>
+            <h3>Simple Math Calculator</h3>
+            <p>Pick two numbers and an operator, then press calculate.</p>
+          </div>
+          <div class="demo-actions">
+            <button class="btn solid" data-run data-src="demos/calculator.html" data-title="Calculator example">Run preview here</button>
+            <a class="btn" href="demos/calculator.html" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+        <div class="demo-frame"></div>
+        
+      </div>
+
+      <div class="prose">
+        <p>This one is about reading input and making decisions. <code>parseFloat</code> turns the text from the boxes into numbers, and <code>isNaN</code> catches empty fields. An <code>if / else if</code> chain picks the operation, and division has its own guard so it never tries to divide by zero. The result line shows the symbol from the <code>&lt;select&gt;</code> text (&times; instead of *), so the sum reads naturally.</p>
+<pre><code>} else if (op === &quot;/&quot;) {
+  if (b === 0) {
+    result.textContent = &quot;Cannot divide by zero&quot;;
+    return;
+  }
+  answer = a / b;
+}</code></pre>
+      </div>
+
+      <h2>Example 2: Coin flip</h2>
+
+      <div class="demo">
+        <div class="demo-top">
+          <div>
+            <h3>Coin flip</h3>
+            <p>A 3D coin with heads and tails counters and a history of the last ten flips.</p>
+          </div>
+          <div class="demo-actions">
+            <button class="btn solid" data-run data-src="demos/coin-flip.html" data-title="Coin flip example">Run preview here</button>
+            <a class="btn" href="demos/coin-flip.html" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+        <div class="demo-frame"></div>
+        
+      </div>
+
+      <div class="prose">
+        <p>Here the interesting decision was <em>when</em> to choose the result. If you animate first and read the angle afterwards, the outcome is hard to control. So the code picks heads or tails <strong>first</strong> with <code>Math.random() &lt; 0.5</code>, works out how much more rotation is needed to land on that face (adding five full spins so it looks real), and only then starts the animation. A <code>setTimeout</code> of 1850 ms (just after the 1.8 s animation) updates the message and counters.</p>
+<pre><code>const isHeads = Math.random() &lt; 0.5;
+const target = isHeads ? 0 : 180;
+const current = rotation % 360;
+const extra = (target - current + 360) % 360;
+rotation = rotation + 360 * 5 + extra;</code></pre>
+        <p>Two small details I'm pleased with: the button is disabled while the coin is in the air so you can't double-flip, and the history array uses <code>push</code> and <code>shift</code> to keep only the last ten results. To restart a CSS animation I remove the class, read <code>offsetWidth</code> to force the browser to recalculate, then add it back.</p>
+      </div>
+
+      <h2>Example 3: Form checking</h2>
+      <p class="prose">The Open Day registration form from the Bootstrap section is also a JavaScript example: <a href="demos/open-day-registration.html" target="_blank" rel="noopener">open it</a> and look at the <code>submit</code> handler. It uses <code>event.preventDefault()</code>, <code>trim()</code>, <code>querySelector('input[name="time"]:checked')</code> for the radio group and a condition with several <code>||</code> checks. I explain it in more detail on the <a href="bootstrap.html">Bootstrap page</a>.</p>
+
+      <h2>Example 4: Pen Fight</h2>
+
+      <div class="demo">
+        <div class="demo-top">
+          <div>
+            <h3>Pen Fight</h3>
+            <p>Flick your pen into the other one to knock it off the desk. First to three rounds wins. Drag back from your pen and let go. Works with a mouse or on a touch screen.</p>
+          </div>
+          <div class="demo-actions">
+            <button class="btn solid" data-run data-src="demos/pen-fight.html" data-title="Pen Fight game">Run preview here</button>
+            <a class="btn" href="demos/pen-fight.html" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+        <div class="demo-frame"></div>
+        
+      </div>
+
+      <div class="prose">
+        <h3>How it works</h3>
+        <p>This is the biggest thing I've built so far, and it's where several ideas come together.</p>
+        <ol class="tidy">
+          <li><strong>The game loop.</strong> <code>requestAnimationFrame</code> calls <code>loop()</code> about 60 times a second. Each frame works out how much time has passed (<code>dt</code>), runs the physics, then redraws the whole canvas. To keep fast pens from skipping through each other, every frame is chopped into steps of at most 1/120 of a second.</li>
+          <li><strong>Each pen is a line segment with thickness.</strong> It stores a position, an angle, a velocity and a spin. A helper called <code>ends()</code> turns that into the two end points.</li>
+          <li><strong>Collisions.</strong> The <code>seg()</code> function finds the closest points between two line segments. If they're closer than two pen-radii the pens are touching, so <code>collide()</code> first pushes them apart and then swaps momentum along the contact line, including some spin so hits at the tip twist the pen.</li>
+          <li><strong>Friction.</strong> Every step multiplies the velocity by <code>Math.exp(-2.4 * dt)</code>, so pens slide and slow down smoothly no matter the frame rate. Once the centre of a pen leaves the desk rectangle it counts as fallen, and its size shrinks as it drops off.</li>
+          <li><strong>Aiming.</strong> A <code>pointerdown</code> near the pen starts a drag. On <code>pointerup</code> the drag distance (capped at 130px) is turned into speed up to 800, in the opposite direction, like a slingshot. A dotted line and a power bar preview the shot. Because I used pointer events, the same code works for mouse and touch.</li>
+          <li><strong>The computer player.</strong> <code>aiShot()</code> aims straight at your pen, then adds a random error: about &plusmn;0.28 radians on Easy, &plusmn;0.13 on Medium and &plusmn;0.04 on Hard. Same logic, different amount of "wobble".</li>
+          <li><strong>Turns and score.</strong> Play waits until every pen has nearly stopped before switching turns. A round ends when exactly one pen has fallen; if both fall it's replayed. First to three wins the match.</li>
+        </ol>
+<pre><code>// friction: slow the pen down a little every step
+const k = Math.exp(-(p.fell ? 1 : 2.4) * dt);
+p.vx *= k;
+p.vy *= k;
+
+// off the desk? then it has fallen
+if (p.x &lt; D.x || p.x &gt; D.x + D.w || p.y &lt; D.y || p.y &gt; D.y + D.h) p.fell = 1;</code></pre>
+        <h3>What I'd improve</h3>
+        <p>The code in this file is quite compact (short variable names like <code>p</code>, <code>k</code> and <code>D</code>). It works, but I'd rename things and add comments before anyone else had to maintain it. I'd also add a sound on collision and save the best score with <code>localStorage</code>.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Written and coded by Aman Singh for CET138 Full Stack Development, Assignment 1.</span>
+      <span>University of Sunderland &middot; <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is full stack development? | Aman Singh</title>
+  <meta name="description" content="A plain-language explanation of front end, back end, databases and HTTP, with an interactive request journey.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <a class="brand" href="index.html">Aman Singh</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Portfolio sections">
+        <a class="f1" href="full-stack.html" aria-current="page">Full stack</a>
+        <a class="f2" href="html.html">HTML</a>
+        <a class="f3" href="css.html">CSS</a>
+        <a class="f4" href="bootstrap.html">Bootstrap</a>
+        <a class="f5" href="javascript.html">JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-head p1">
+    <div class="wrap">
+      <h1>What is full stack development?</h1>
+      <p class="lead">A web app is three things talking to each other: what you see, what decides, and what remembers. Full stack means working across all of them.</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+
+      <div class="prose">
+        <h2>My understanding in plain words</h2>
+        <p>A website that only shows fixed pages is just files. A web <em>application</em> remembers things, reacts to the person using it and keeps data safe, and that takes three layers working together. Full stack development simply means being able to work on all of them.</p>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 190" role="img" aria-label="Diagram: the browser sends a request to the server, the server queries the database, and the answer travels back.">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="10" y="50" width="200" height="90" rx="10"/>
+            <rect x="280" y="50" width="200" height="90" rx="10"/>
+            <rect x="550" y="50" width="200" height="90" rx="10"/>
+            <line x1="212" y1="82" x2="276" y2="82" marker-end="url(#arr)"/>
+            <line x1="278" y1="112" x2="214" y2="112" marker-end="url(#arr)"/>
+            <line x1="482" y1="82" x2="546" y2="82" marker-end="url(#arr)"/>
+            <line x1="548" y1="112" x2="484" y2="112" marker-end="url(#arr)"/>
+          </g>
+          <g fill="currentColor" font-family="system-ui, sans-serif" text-anchor="middle">
+            <text x="110" y="88" font-size="17" font-weight="600">Browser</text>
+            <text x="110" y="110" font-size="13">HTML, CSS, JavaScript</text>
+            <text x="380" y="88" font-size="17" font-weight="600">Server</text>
+            <text x="380" y="110" font-size="13">rules, checks, logic</text>
+            <text x="650" y="88" font-size="17" font-weight="600">Database</text>
+            <text x="650" y="110" font-size="13">stored data</text>
+            <text x="244" y="68" font-size="12">request</text>
+            <text x="244" y="134" font-size="12">response</text>
+            <text x="514" y="68" font-size="12">query</text>
+            <text x="514" y="134" font-size="12">rows</text>
+            <text x="380" y="30" font-size="13" opacity="0.75">the user only ever sees the left box</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="prose">
+        <h3>Front end: what the user touches</h3>
+        <p>Everything that runs in the browser. HTML gives the page its structure, CSS makes it look right on any screen, and JavaScript makes it respond. Frameworks like Bootstrap sit here too because they are just prebuilt CSS and JavaScript.</p>
+        <h3>Back end: what the user never sees</h3>
+        <p>Code running on a server. It receives requests, checks them (is this person logged in? is that field empty?), applies the rules of the application and talks to the database. It matters because a browser can't be trusted: anyone can edit the JavaScript on their own screen, so the important checks have to be repeated on the server.</p>
+        <h3>Database: the memory</h3>
+        <p>Where information lives after the page is closed, such as users, orders or notes. The server asks it questions (queries) and writes to it, and the browser never talks to it directly.</p>
+        <h3>The glue</h3>
+        <p>The three layers communicate with <strong>HTTP</strong>. The browser sends a request made of a method (GET to read, POST to create), a path like <code>/api/notes</code> and sometimes a body. The server answers with a status code (200 OK, 201 Created, 400 bad request, 404 not found) and usually data in <strong>JSON</strong>. Other pieces a full stack developer touches: version control, hosting and deployment, and testing.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer</th><th>Job</th><th>Examples of tools</th></tr></thead>
+          <tbody>
+            <tr><td>Front end</td><td>Show things, collect input</td><td>HTML, CSS, JavaScript, Bootstrap</td></tr>
+            <tr><td>Back end</td><td>Rules, validation, security</td><td>Node.js with Express, C# with ASP.NET, Python</td></tr>
+            <tr><td>Database</td><td>Store and search data</td><td>MySQL, PostgreSQL, MongoDB, SQLite</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Working example</h2>
+      <p class="prose">Everything I built for the other four sections runs inside the browser, so for this section I made a small simulation of the other half. It's a notes app where the "server" and "database" are pretend (plain JavaScript functions), but each step is logged so you can watch where the request goes.</p>
+
+      <div class="demo">
+        <div class="demo-top">
+          <div>
+            <h3>Request journey: save a note</h3>
+            <p>Press Save note and watch the three boxes light up in turn. Try an empty note too.</p>
+          </div>
+          <div class="demo-actions">
+            <button class="btn solid" data-run data-src="demos/request-journey.html" data-title="Request journey demo">Run preview here</button>
+            <a class="btn" href="demos/request-journey.html" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+        <div class="demo-frame"></div>
+        
+      </div>
+
+      <div class="prose">
+        <h3>How it works</h3>
+        <ol class="tidy">
+          <li>When I press <strong>Save note</strong>, an event listener in the browser builds a request: <code>POST /api/notes</code> with the text as JSON.</li>
+          <li>The fake <code>server()</code> function receives only a method, a path and a body, the same information a real server gets. It checks the text first. An empty note stops here with a <code>400</code> and the database is never touched.</li>
+          <li>A valid note is "inserted" into the <code>database</code> array and the server replies <code>201 Created</code>.</li>
+          <li>The browser then sends a second request, <code>GET /api/notes</code>, and redraws the list from the answer. It uses <code>textContent</code> rather than <code>innerHTML</code> so someone typing HTML into a note can't inject it into the page.</li>
+        </ol>
+        <p>The async/await and <code>setTimeout</code> delays are only there so the steps are slow enough to follow. A real request across the internet takes a similar journey in a few milliseconds.</p>
+
+        <h3>Where my other examples fit</h3>
+        <p>The calculator, coin flip and Pen Fight are pure front end: all the logic is in the browser, so they work offline. The Open Day form checks that fields aren't empty in the browser, but a real registration would also need the server to validate and the database to store the answers. That missing half is what I want to build next.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Written and coded by Aman Singh for CET138 Full Stack Development, Assignment 1.</span>
+      <span>University of Sunderland &middot; <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

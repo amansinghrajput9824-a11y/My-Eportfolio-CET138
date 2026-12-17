@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML | Aman Singh</title>
+  <meta name="description" content="HTML understanding with a semantic recipe page and a calculator form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <a class="brand" href="index.html">Aman Singh</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Portfolio sections">
+        <a class="f1" href="full-stack.html">Full stack</a>
+        <a class="f2" href="html.html" aria-current="page">HTML</a>
+        <a class="f3" href="css.html">CSS</a>
+        <a class="f4" href="bootstrap.html">Bootstrap</a>
+        <a class="f5" href="javascript.html">JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-head p2">
+    <div class="wrap">
+      <h1>HTML</h1>
+      <p class="lead">Choosing the right tag is the difference between a page that merely looks right and one that actually means something.</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+
+      <div class="prose">
+        <h2>What I've learned</h2>
+        <p>HTML isn't about how things look, it's about what things <em>are</em>. A browser, a search engine and a screen reader all read the same markup, so choosing the right tag is what makes a page usable by all of them.</p>
+
+        <h3>The skeleton of every page</h3>
+        <p><code>&lt;!DOCTYPE html&gt;</code> tells the browser to use modern rules, <code>lang</code> on the <code>&lt;html&gt;</code> tag helps screen readers pronounce things properly, and the <code>viewport</code> meta tag is what makes a page behave on a phone.</p>
+
+        <h3>Semantic elements</h3>
+        <p>I used to build everything from <code>&lt;div&gt;</code>s. Now I use tags that describe the content, which gives me the page structure for free:</p>
+<pre><code>&lt;body&gt;
+  &lt;header&gt;site title and &lt;nav&gt;links&lt;/nav&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;One self-contained piece&lt;/h2&gt;
+      &lt;section&gt;a part of it&lt;/section&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;side notes&lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;who made it&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+        <h3>Forms</h3>
+        <p>Forms are where HTML meets the back end, because they are how users send data. The important habits are: every input gets a <code>&lt;label&gt;</code> connected through <code>for</code> and <code>id</code> (clicking the label focuses the input, and screen readers announce it), and picking the right <code>type</code> (<code>email</code>, <code>tel</code>, <code>number</code>, <code>date</code>, <code>range</code>) gets the right keyboard on a phone and free built-in checks.</p>
+<pre><code>&lt;label for=&quot;firstname&quot; class=&quot;form-label&quot;&gt;Firstname&lt;/label&gt;
+&lt;input type=&quot;text&quot; class=&quot;form-control&quot; id=&quot;firstname&quot;&gt;</code></pre>
+        <h3>Other things I use</h3>
+        <ul class="tidy">
+          <li><strong>Tables</strong> only for real tabular data, with <code>&lt;thead&gt;</code>, <code>&lt;th scope&gt;</code> and a <code>&lt;caption&gt;</code>.</li>
+          <li><strong>Lists</strong>: <code>&lt;ol&gt;</code> when the order matters (recipe steps), <code>&lt;ul&gt;</code> when it doesn't.</li>
+          <li><strong>Figures</strong> with <code>&lt;figcaption&gt;</code>, and <code>alt</code> text for images that carry meaning.</li>
+          <li><strong>Interactive helpers</strong> like <code>&lt;details&gt;&lt;summary&gt;</code>, which gives a collapsible section with no JavaScript at all.</li>
+        </ul>
+      </div>
+
+      <h2>Working examples</h2>
+
+      <div class="demo">
+        <div class="demo-top">
+          <div>
+            <h3>Example 1: Momo night, a semantic page</h3>
+            <p>A recipe page that uses header, nav, main, article, section, aside, figure, table, lists, details and a form with lots of input types.</p>
+          </div>
+          <div class="demo-actions">
+            <button class="btn solid" data-run data-src="demos/html-elements.html" data-title="Semantic HTML example">Run preview here</button>
+            <a class="btn" href="demos/html-elements.html" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+        <div class="demo-frame"></div>
+        
+      </div>
+
+      <div class="prose">
+        <h3>How it works</h3>
+        <p>There is almost no CSS on purpose, so you can see what the browser does with the structure alone. The <code>&lt;nav&gt;</code> links jump to sections using <code>id</code>s (<code>href="#steps"</code>). The ingredients are a real <code>&lt;table&gt;</code> because they are rows and columns of data. The form uses text, email, date, range, radio and checkbox inputs, wrapped in <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> so related controls are grouped. <code>required</code> gives instant validation without any script: try submitting with an empty name.</p>
+      </div>
+
+      <div class="demo">
+        <div class="demo-top">
+          <div>
+            <h3>Example 2: Calculator form</h3>
+            <p>Number inputs and a dropdown, the form controls in their simplest working form.</p>
+          </div>
+          <div class="demo-actions">
+            <button class="btn solid" data-run data-src="demos/calculator.html" data-title="Calculator example">Run preview here</button>
+            <a class="btn" href="demos/calculator.html" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+        <div class="demo-frame"></div>
+        
+      </div>
+
+      <div class="prose">
+        <h3>How it works</h3>
+        <p>The markup is two <code>type="number"</code> inputs with a <code>&lt;select&gt;</code> between them. Each <code>&lt;option&gt;</code> has a <code>value</code> that the code reads (<code>*</code>) and different visible text for the person (<code>&times;</code>). That split between what the user sees and what the program receives is the same idea as a real form sending data to a server.</p>
+<pre><code>&lt;select id=&quot;operator&quot;&gt;
+  &lt;option value=&quot;+&quot;&gt;+&lt;/option&gt;
+  &lt;option value=&quot;-&quot;&gt;-&lt;/option&gt;
+  &lt;option value=&quot;*&quot;&gt;&amp;times;&lt;/option&gt;
+  &lt;option value=&quot;/&quot;&gt;&amp;divide;&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+        <h3>What I'd improve</h3>
+        <p>The calculator inputs don't have <code>&lt;label&gt;</code>s at all. For accessibility I'd add them (even visually hidden ones) so a screen reader announces "first number" and "second number".</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Written and coded by Aman Singh for CET138 Full Stack Development, Assignment 1.</span>
+      <span>University of Sunderland &middot; <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

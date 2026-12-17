@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Momo night: a semantic HTML page</title>
+  <style>
+    /* kept deliberately plain - this page is about the HTML, not the styling */
+    body { font-family: Georgia, serif; line-height: 1.6; max-width: 760px; margin: 0 auto; padding: 0 1rem 2rem; color: #222; }
+    header, footer { border-bottom: 1px solid #bbb; padding: 0.5rem 0; }
+    footer { border-top: 1px solid #bbb; border-bottom: 0; margin-top: 2rem; font-size: 0.9rem; }
+    nav a { margin-right: 1rem; }
+    figure { margin: 1rem 0; }
+    figcaption { font-size: 0.85rem; color: #555; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #bbb; padding: 0.3rem 0.7rem; text-align: left; }
+    aside { background: #f3efe6; padding: 0.5rem 1rem; border-radius: 6px; }
+    fieldset { margin-bottom: 1rem; }
+    label { display: block; margin: 0.5rem 0 0.15rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Momo night</h1>
+    <nav aria-label="Page sections">
+      <a href="#ingredients">Ingredients</a>
+      <a href="#steps">Steps</a>
+      <a href="#rsvp">Join in</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h2>Chicken momos for six</h2>
+      <p>A recipe I keep coming back to. The point of this page isn't the food though: every
+         tag below was picked because it says what the content <em>is</em>.</p>
+
+      <figure>
+        <!-- an inline SVG so the page has no image files to lose -->
+        <svg width="140" height="90" viewBox="0 0 140 90" role="img" aria-label="Drawing of a momo dumpling">
+          <path d="M10 70 Q70 -20 130 70 Z" fill="#f6e3c0" stroke="#7a5a2a" stroke-width="3"/>
+          <path d="M40 58 Q50 40 60 58 M62 58 Q72 38 82 58 M84 58 Q94 40 104 58" fill="none" stroke="#7a5a2a" stroke-width="2"/>
+        </svg>
+        <figcaption>Figure 1: a (very rough) momo.</figcaption>
+      </figure>
+
+      <section id="ingredients">
+        <h3>Ingredients</h3>
+        <table>
+          <caption>Filling and wrapper</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Minced chicken</td><td>500 g</td></tr>
+            <tr><td>Onion, finely chopped</td><td>1 large</td></tr>
+            <tr><td>Ginger and garlic paste</td><td>2 tbsp</td></tr>
+            <tr><td>Plain flour (wrapper)</td><td>2 cups</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="steps">
+        <h3>Steps</h3>
+        <ol>
+          <li>Knead the flour with water until smooth, rest it for 20 minutes.</li>
+          <li>Mix the filling with salt, cumin and a splash of oil.</li>
+          <li>Roll small circles, fill, and pleat the edges shut.</li>
+          <li>Steam for about 12 minutes.</li>
+        </ol>
+        <details>
+          <summary>Tip for the dipping sauce</summary>
+          <p>Roast the tomatoes first. It makes the achar much smokier.</p>
+        </details>
+      </section>
+    </article>
+
+    <aside>
+      <h3>Why these tags?</h3>
+      <ul>
+        <li><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> mark the page regions.</li>
+        <li><code>&lt;article&gt;</code> holds one self-contained recipe.</li>
+        <li><code>&lt;table&gt;</code> is used because the ingredients really are tabular data.</li>
+      </ul>
+    </aside>
+
+    <section id="rsvp">
+      <h2>Join in</h2>
+      <form action="#" onsubmit="event.preventDefault(); document.getElementById('thanks').hidden = false;">
+        <fieldset>
+          <legend>Your details</legend>
+
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="day">Which day?</label>
+          <input type="date" id="day" name="day">
+
+          <label for="hunger">How hungry are you? (1-10)</label>
+          <input type="range" id="hunger" name="hunger" min="1" max="10" value="7">
+        </fieldset>
+
+        <fieldset>
+          <legend>Filling</legend>
+          <label><input type="radio" name="filling" value="chicken" checked> Chicken</label>
+          <label><input type="radio" name="filling" value="veg"> Vegetable</label>
+          <label><input type="checkbox" name="spicy"> Make it spicy</label>
+        </fieldset>
+
+        <label for="notes">Anything else?</label>
+        <textarea id="notes" name="notes" rows="3" cols="40"></textarea>
+
+        <p><button type="submit">Count me in</button></p>
+        <p id="thanks" hidden><strong>Thanks! See you at the table.</strong></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for CET138 by Aman Singh. Nothing on this page is sent anywhere.</p>
+  </footer>
+
+</body>
+</html>

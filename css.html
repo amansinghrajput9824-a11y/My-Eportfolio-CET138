@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS | Aman Singh</title>
+  <meta name="description" content="CSS understanding: box model, flexbox, grid, custom properties and a 3D coin flip animation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <a class="brand" href="index.html">Aman Singh</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Portfolio sections">
+        <a class="f1" href="full-stack.html">Full stack</a>
+        <a class="f2" href="html.html">HTML</a>
+        <a class="f3" href="css.html" aria-current="page">CSS</a>
+        <a class="f4" href="bootstrap.html">Bootstrap</a>
+        <a class="f5" href="javascript.html">JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-head p3">
+    <div class="wrap">
+      <h1>CSS</h1>
+      <p class="lead">Layout, colour and motion. The part of the web that turns a pile of structure into something people want to look at.</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+
+      <div class="prose">
+        <h2>What I've learned</h2>
+        <p>CSS decides how the structure from HTML is presented. The thing that finally made it click for me was that everything is a box, and the box model (content, padding, border, margin) explains most "why is there a gap there?" moments. I also add <code>box-sizing: border-box</code> to everything so a width means the width I wrote.</p>
+
+        <h3>Ideas I use most</h3>
+        <ul class="tidy">
+          <li><strong>Selectors and specificity</strong>: an id beats a class, a class beats a tag, and later rules win ties.</li>
+          <li><strong>Flexbox</strong> for lining things up in one direction (the calculator row, navigation bars).</li>
+          <li><strong>Grid</strong> for two-dimensional layouts (the cards on the home page use <code>repeat(auto-fit, minmax(290px, 1fr))</code>, so they wrap by themselves).</li>
+          <li><strong>Custom properties</strong> like <code>--accent</code> so a colour is defined once.</li>
+          <li><strong>Media queries</strong> for small screens and <code>prefers-color-scheme</code> for dark mode (try switching your device theme and this site follows).</li>
+          <li><strong>Transitions, transforms and keyframe animations</strong> for motion.</li>
+        </ul>
+      </div>
+
+      <h2>Try flexbox yourself</h2>
+      <p class="prose">Change the two settings and watch the three boxes move. The CSS underneath updates as you go.</p>
+      <div class="demo">
+        <div class="playground">
+          <div>
+            <label>justify-content (main axis)
+              <select data-flex="justifyContent">
+                <option>flex-start</option><option>center</option><option>flex-end</option>
+                <option>space-between</option><option>space-around</option><option>space-evenly</option>
+              </select>
+            </label>
+            <label>align-items (cross axis)
+              <select data-flex="alignItems">
+                <option>flex-start</option><option>center</option><option>flex-end</option><option>stretch</option>
+              </select>
+            </label>
+            <pre><code id="flexCss"></code></pre>
+          </div>
+          <div id="flexBox" aria-label="Three boxes laid out with flexbox">
+            <div></div><div></div><div></div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Working example: the 3D coin</h2>
+
+      <div class="demo">
+        <div class="demo-top">
+          <div>
+            <h3>Coin flip</h3>
+            <p>Press Toss a coin. It flips once on load, then every time you press the button.</p>
+          </div>
+          <div class="demo-actions">
+            <button class="btn solid" data-run data-src="demos/coin-flip.html" data-title="Coin flip example">Run preview here</button>
+            <a class="btn" href="demos/coin-flip.html" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+        <div class="demo-frame"></div>
+        
+      </div>
+
+      <div class="prose">
+        <h3>How the CSS works</h3>
+        <p>A flat element can't flip over, so the trick is to tell the browser the scene is 3D and then build the coin as a stack of faces.</p>
+        <ol class="tidy">
+          <li><code>perspective: 900px</code> on the <code>.stage</code> gives depth, so things nearer the viewer look bigger.</li>
+          <li><code>transform-style: preserve-3d</code> on the coin keeps its children in 3D space instead of flattening them.</li>
+          <li>The two faces are circles (<code>border-radius: 50%</code>) holding the images. <code>backface-visibility: hidden</code> hides a face when it points away from you, and the back face starts rotated 180&deg; so exactly one face is visible at a time.</li>
+          <li>The thickness is eleven thin gold discs stacked with <code>translateZ()</code> (JavaScript creates them in a loop, but each one is styled by the <code>.edge</code> rule).</li>
+          <li>A <code>::after</code> pseudo-element adds a soft shine using a <code>linear-gradient</code> without touching the HTML.</li>
+          <li>The toss is a <code>@keyframes</code> animation that moves the coin up and scales it, while a blurred ellipse underneath shrinks and fades to act as its shadow.</li>
+        </ol>
+<pre><code>.stage { perspective: 900px; }
+.coin  { transform-style: preserve-3d; }
+.face  { backface-visibility: hidden; }
+.back  { transform: rotateX(180deg) translateZ(6px); }
+
+@keyframes toss {
+  0%   { transform: translateY(0) scale(1); }
+  45%  { transform: translateY(-110px) scale(1.25); }
+  100% { transform: translateY(0) scale(1); }
+}</code></pre>
+        <h3>Also in this portfolio</h3>
+        <p>This site is itself a CSS example: the five-colour strip at the top, the left border colour on each page heading, the dark-mode colour variables, the responsive navigation menu and the hover lift on the cards are all in one hand-written stylesheet, <code>css/style.css</code>. The calculator demo also uses flexbox to centre the whole card and line up its row of controls.</p>
+
+        <h3>What I'd improve</h3>
+        <p>The coin animation doesn't check <code>prefers-reduced-motion</code>. For people who get dizzy with motion I'd shorten or remove the spin when that setting is on. My portfolio's own stylesheet already does this for its hover animation, so I know how.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Written and coded by Aman Singh for CET138 Full Stack Development, Assignment 1.</span>
+      <span>University of Sunderland &middot; <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aman Singh | CET138 Full Stack Portfolio</title>
+  <meta name="description" content="Aman Singh's ePortfolio for CET138 Full Stack Development: full stack concepts, HTML, CSS, Bootstrap and JavaScript, each with a working example.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <a class="brand" href="index.html">Aman Singh</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Portfolio sections">
+        <a class="f1" href="full-stack.html">Full stack</a>
+        <a class="f2" href="html.html">HTML</a>
+        <a class="f3" href="css.html">CSS</a>
+        <a class="f4" href="bootstrap.html">Bootstrap</a>
+        <a class="f5" href="javascript.html">JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <div class="wrap">
+
+      <section class="hero">
+        <div>
+          <h1>I'm Aman, and this is what I've learned about building for the web so far.</h1>
+          <p class="lead">I'm a BSc Computer System Engineering student at the University of Sunderland, studying through ISMT College in Kathmandu. CET138 is my first proper look at how a whole web application fits together, and I tried to learn it by building small things instead of only reading about them.</p>
+          <p>Each of the five sections below has a short explanation in my own words, a working example you can open, and a walkthrough of how that example works. Outside lectures I tinker with Arduino and ESP32 boards, which is a big part of why full stack interests me: a sensor posting readings to a server is the same idea as a browser talking to one.</p>
+        </div>
+        <dl class="details">
+          <dt>Student</dt><dd>Aman Singh</dd>
+          <dt>Module</dt><dd>CET138 Full Stack Development</dd>
+          <dt>Assessment</dt><dd>Assignment 1, ePortfolio (30%)</dd>
+          <dt>Course</dt><dd>BSc Computer System Engineering</dd>
+          <dt>Studying at</dt><dd>University of Sunderland, via ISMT College, Kathmandu</dd>
+        </dl>
+      </section>
+
+      <h2>The five sections</h2>
+      <div class="cards">
+        <a class="card c1" href="full-stack.html">
+          <h3>What is full stack development?</h3>
+          <p>The front end, the back end and the database, and how a request travels between them.</p>
+          <small>Example: an interactive request journey</small>
+        </a>
+        <a class="card c2" href="html.html">
+          <h3>HTML</h3>
+          <p>Structure and meaning: semantic tags, forms, tables and accessibility.</p>
+          <small>Examples: momo recipe page, calculator form</small>
+        </a>
+        <a class="card c3" href="css.html">
+          <h3>CSS</h3>
+          <p>Layout, colour and motion, including a 3D coin that flips.</p>
+          <small>Examples: coin flip, flexbox playground</small>
+        </a>
+        <a class="card c4" href="bootstrap.html">
+          <h3>Bootstrap framework</h3>
+          <p>Grid, cards and form components used to build a registration page quickly.</p>
+          <small>Example: Open Day registration form</small>
+        </a>
+        <a class="card c5" href="javascript.html">
+          <h3>JavaScript</h3>
+          <p>Events, the DOM, logic and a canvas game with simple physics.</p>
+          <small>Examples: calculator, coin flip, form check, Pen Fight</small>
+        </a>
+      </div>
+
+      <h2>All the working examples</h2>
+      <p class="prose">Every example lives in the <code>demos</code> folder and opens by itself, so you can also double-click them without going through this site.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>File</th><th>Used in</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td><a href="demos/request-journey.html" target="_blank" rel="noopener">request-journey.html</a></td><td>Full stack</td><td>Browser, server and database passing a request along</td></tr>
+            <tr><td><a href="demos/html-elements.html" target="_blank" rel="noopener">html-elements.html</a></td><td>HTML</td><td>Semantic layout, table, lists and many form inputs</td></tr>
+            <tr><td><a href="demos/calculator.html" target="_blank" rel="noopener">calculator.html</a></td><td>HTML, JavaScript</td><td>Form controls plus DOM and conditional logic</td></tr>
+            <tr><td><a href="demos/coin-flip.html" target="_blank" rel="noopener">coin-flip.html</a></td><td>CSS, JavaScript</td><td>3D transforms, keyframes and a result decided in code</td></tr>
+            <tr><td><a href="demos/open-day-registration.html" target="_blank" rel="noopener">open-day-registration.html</a></td><td>Bootstrap, JavaScript</td><td>Responsive grid, card, form and validation messages</td></tr>
+            <tr><td><a href="demos/pen-fight.html" target="_blank" rel="noopener">pen-fight.html</a></td><td>JavaScript</td><td>Canvas game loop, collisions and a computer opponent</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Good to know:</strong> the portfolio is plain HTML, CSS and JavaScript with no build step. The fonts (Google Fonts) and the Bootstrap demo (Bootstrap CDN) need an internet connection; everything else works offline, and the site falls back to system fonts if the fonts can't load.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Written and coded by Aman Singh for CET138 Full Stack Development, Assignment 1.</span>
+      <span>University of Sunderland &middot; <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

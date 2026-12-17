@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Framework | Aman Singh</title>
+  <meta name="description" content="Bootstrap grid, components and utilities, shown through a responsive Open Day registration form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <a class="brand" href="index.html">Aman Singh</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Portfolio sections">
+        <a class="f1" href="full-stack.html">Full stack</a>
+        <a class="f2" href="html.html">HTML</a>
+        <a class="f3" href="css.html">CSS</a>
+        <a class="f4" href="bootstrap.html" aria-current="page">Bootstrap</a>
+        <a class="f5" href="javascript.html">JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-head p4">
+    <div class="wrap">
+      <h1>Bootstrap framework</h1>
+      <p class="lead">A set of ready-made classes that gets a clean, responsive layout on screen quickly, as long as you know what the classes are doing underneath.</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+
+      <div class="prose">
+        <h2>What I've learned</h2>
+        <p>Bootstrap is a CSS (and JavaScript) library of ready-made classes. Instead of writing a stylesheet for every button and layout, you add classes to your HTML. I found it quick for getting a clean, responsive result, but it only really made sense after I'd learned plain CSS, because every Bootstrap class is just CSS someone already wrote.</p>
+        <p>I add it with two lines from a CDN, so there's nothing to install:</p>
+<pre><code>&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;</code></pre>
+        <h3>The grid</h3>
+        <p>Bootstrap's layout is a 12-column grid: a <code>.container</code> holds <code>.row</code>s and a row holds columns. A column class says how many of the 12 columns it takes at each screen size, and it stacks on small screens.</p>
+<pre><code>&lt;div class=&quot;container py-4&quot;&gt;
+  &lt;div class=&quot;row justify-content-center&quot;&gt;
+    &lt;div class=&quot;col-12 col-md-8 col-lg-6&quot;&gt;
+      ...the form card goes here...
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <p>That column reads: full width on phones (<code>col-12</code>), 8 of 12 columns on tablets (<code>col-md-8</code>) and 6 of 12 on large screens (<code>col-lg-6</code>).</p>
+      </div>
+
+      <h2>Working example: Open Day registration</h2>
+
+      <div class="demo">
+        <div class="demo-top">
+          <div>
+            <h3>Computer Science Open Day registration</h3>
+            <p>A responsive sign-up form built with Bootstrap. Try submitting it empty, then filled in. Needs an internet connection for Bootstrap's CDN.</p>
+          </div>
+          <div class="demo-actions">
+            <button class="btn solid" data-run data-src="demos/open-day-registration.html" data-title="Open Day registration example">Run preview here</button>
+            <a class="btn" href="demos/open-day-registration.html" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+        <div class="demo-frame"></div>
+        
+      </div>
+
+      <div class="prose">
+        <h3>The classes I used and what they do</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>bg-light</code></td><td>Light grey page background</td></tr>
+            <tr><td><code>container py-4</code></td><td>Centred, width-limited content with vertical padding</td></tr>
+            <tr><td><code>row justify-content-center</code></td><td>Starts a grid row and centres the column inside it</td></tr>
+            <tr><td><code>col-12 col-md-8 col-lg-6</code></td><td>The responsive column widths described above</td></tr>
+            <tr><td><code>card shadow-sm</code>, <code>card-body p-4</code></td><td>The white panel with a soft shadow and inner padding</td></tr>
+            <tr><td><code>form-label</code>, <code>form-control</code></td><td>Styled labels and full-width text inputs</td></tr>
+            <tr><td><code>form-check form-check-inline</code></td><td>The AM / PM radio buttons side by side</td></tr>
+            <tr><td><code>d-grid</code> + <code>btn btn-primary</code></td><td>A full-width blue submit button</td></tr>
+            <tr><td><code>alert alert-danger</code> / <code>alert-success</code></td><td>The red and green messages</td></tr>
+            <tr><td><code>mb-3</code>, <code>mb-4</code>, <code>text-center</code>, <code>text-muted</code></td><td>Utility classes for spacing and text, no custom CSS needed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <h3>How the form logic works</h3>
+        <p>Bootstrap only handles the look. The checking is a small piece of JavaScript: when the form is submitted I call <code>event.preventDefault()</code> so the page doesn't reload, read each field with <code>.trim()</code> so a row of spaces doesn't count as an answer, and test whether any field is empty or no radio button is picked. Depending on the result I drop either a red or a green Bootstrap alert into the <code>#message</code> div, and on success <code>form.reset()</code> clears the form.</p>
+<pre><code>if (firstname === &quot;&quot; || surname === &quot;&quot; || email === &quot;&quot; || telephone === &quot;&quot; || time === null) {
+  message.innerHTML =
+    &#x27;&lt;div class=&quot;alert alert-danger&quot;&gt;Please complete all of the information before submitting.&lt;/div&gt;&#x27;;
+} else {
+  message.innerHTML =
+    &#x27;&lt;div class=&quot;alert alert-success&quot;&gt;Well done, a member of our team will get back to you.&lt;/div&gt;&#x27;;
+  form.reset();
+}</code></pre>
+        <h3>What I'd improve</h3>
+        <ul class="tidy">
+          <li>Bootstrap has built-in validation styles (<code>is-invalid</code>, <code>invalid-feedback</code>) that mark the exact field that is wrong. I'd use those instead of one general message.</li>
+          <li>The check only tests for "not empty". It doesn't check that the email or phone number looks real, and because it runs in the browser it can be bypassed. A real registration needs the same checks again on the server, which links back to my full stack section.</li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Written and coded by Aman Singh for CET138 Full Stack Development, Assignment 1.</span>
+      <span>University of Sunderland &middot; <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
